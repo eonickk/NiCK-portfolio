@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <!--
   =====================================================================
-  NiCK — Portfólio
+  NiCK — Portfólio / Portfolio
   © 2026 NiCK. Todos os direitos reservados.
 
   Autoria: NiCK
@@ -62,58 +62,58 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 .wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
 section{padding:96px 0}
+section[id]{scroll-margin-top:64px}
 
 /* Títulos / números: Bebas Neue */
 h1,h2,h3,.logo,.num{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
 
 /* Subtítulos e tags: Chau Philomene One */
-.eyebrow,.tag,.cat,.res,.card-s .n,.card-s li,.modal-info .tools span,.legal h4{font-family:var(--sub);font-weight:400}
+.eyebrow,.tag,.cat,.res,.card-s .n,.card-s li,.modal-info .tools span,.legal h4,.vt,.showcase-label{font-family:var(--sub);font-weight:400}
 
 .eyebrow{
   font-size:14px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--cream);display:flex;align-items:center;gap:12px;margin:0 0 14px;
 }
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--cream)}
-h2{
-  font-size:clamp(44px,7vw,76px);line-height:.95;margin:0 0 18px;color:var(--text-light);
-}
+h2{font-size:clamp(44px,7vw,76px);line-height:.95;margin:0 0 18px;color:var(--text-light)}
 .lead{color:var(--muted);max-width:56ch;margin:0 0 48px}
 
 /* =========================================================
-   NAV
+   NAV + SELETOR DE IDIOMA
    ========================================================= */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:50;
   background:rgba(22,6,39,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
 .logo{font-size:32px;line-height:1;color:var(--text-light)}
 .logo span{color:var(--cream)}
-.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{font-family:var(--sub);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .2s}
 .nav ul a:hover{color:var(--cream)}
-@media(max-width:640px){.nav ul{gap:14px}.nav ul a{font-size:11px;letter-spacing:.06em}}
+.lang{display:flex;align-items:center;font-family:var(--sub);font-size:13px;letter-spacing:.12em;border:1px solid var(--line);border-radius:2px;padding:2px 4px}
+.lang button{background:none;border:0;padding:6px 8px;color:var(--muted);font:inherit;letter-spacing:inherit;transition:color .2s}
+.lang button:hover{color:var(--text-light)}
+.lang button[aria-pressed="true"]{color:var(--cream)}
+.lang i{font-style:normal;color:var(--line)}
+@media(max-width:860px){.nav ul{display:none}.lang{margin-left:auto}}
 
 /* =========================================================
-   HERO
+   HERO (título à esquerda, vitrine à direita)
    ========================================================= */
 .hero{
-  min-height:100svh;display:flex;align-items:center;padding:120px 0 72px;position:relative;overflow:hidden;
+  min-height:100svh;display:flex;align-items:center;padding:112px 0 72px;position:relative;overflow:hidden;
   background:
-    radial-gradient(60% 55% at 85% 15%,var(--purple-deep) 0%,transparent 70%),
-    radial-gradient(45% 45% at 8% 95%,rgba(97,49,98,.55) 0%,transparent 70%),
-    linear-gradient(160deg,var(--bg) 0%,var(--bg) 100%);
+    radial-gradient(60% 55% at 90% 10%,var(--purple-deep) 0%,transparent 70%),
+    radial-gradient(45% 45% at 5% 95%,rgba(97,49,98,.5) 0%,transparent 70%),
+    var(--bg);
 }
-.hero .tag{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin:0 0 14px}
-.hero h1{
-  margin:0;line-height:.82;letter-spacing:.02em;
-  font-size:clamp(130px,34vw,340px);color:var(--text-light);
-}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero .tag{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin:0 0 12px}
+.hero h1{margin:0;line-height:.82;letter-spacing:.02em;font-size:clamp(120px,21vw,250px);color:var(--text-light)}
 .hero h1 .i{color:var(--cream)}
-.hero p.sub{
-  font-size:clamp(17px,2.2vw,20px);color:var(--text-light);max-width:46ch;margin:28px 0 36px;font-weight:500;
-}
+.hero p.sub{font-size:clamp(17px,2vw,20px);color:var(--text-light);max-width:44ch;margin:26px 0 34px;font-weight:500}
 .hero p.sub b{color:var(--cream);font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 .btn{
@@ -127,11 +127,75 @@ h2{
 .btn.ghost{color:var(--text-light);border-color:var(--purple-accent)}
 .btn.ghost:hover{background:var(--purple-accent);border-color:var(--purple-accent);color:var(--text-light)}
 .btn.soon{border-style:dashed;color:var(--muted)}
-.hero .meta{
-  position:absolute;right:20px;bottom:28px;font-family:var(--sub);font-size:12px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;
+@media(max-width:960px){
+  .hero{min-height:0;padding:104px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
 }
-@media(max-width:640px){.hero .meta{display:none}.btn{width:100%}}
+@media(max-width:640px){.btn{width:100%}}
+
+/* =========================================================
+   VITRINE DE VÍDEOS (1 vertical 9:16 + 2 horizontais 16:9)
+   ========================================================= */
+.showcase-label{
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);margin:0 0 14px;
+  display:flex;align-items:center;gap:12px;
+}
+.showcase-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.showcase{display:grid;grid-template-columns:6fr 8fr;gap:12px 14px}
+.vid{display:flex;flex-direction:column;min-width:0}
+.vid.v{grid-row:span 2}
+.stage{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:var(--bg-2);width:100%;isolation:isolate;
+}
+.vid.h .stage{aspect-ratio:16/9}
+.vid.v .stage{flex:1;min-height:0}
+.stage.ph-v{background:linear-gradient(165deg,var(--purple-deep) 0%,var(--bg) 88%)}
+.stage.ph-h{background:linear-gradient(135deg,var(--bg-2) 0%,var(--purple-deep) 60%,var(--purple-accent) 160%)}
+.stage .ghost{
+  position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);
+  font-size:clamp(44px,6vw,76px);letter-spacing:.04em;color:rgba(249,237,210,.1);z-index:0;
+}
+.stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(22,6,39,.8) 0%,rgba(22,6,39,0) 50%)}
+.stage.playing::after{display:none}
+.vbtn{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;padding:0;border:0;background:none;text-align:left}
+.vbtn[disabled]{cursor:default}
+.fmt,.dur,.vsoon{
+  position:absolute;font-family:var(--display);letter-spacing:.08em;line-height:1;text-transform:uppercase;
+}
+.fmt{top:10px;left:10px;font-size:16px;padding:5px 8px 4px;background:var(--purple-accent);color:var(--text-light);border-radius:2px}
+.dur{right:10px;bottom:10px;font-size:16px;padding:5px 8px 4px;background:rgba(22,6,39,.82);color:var(--cream);border-radius:2px}
+.vsoon{
+  left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--sub);font-size:12px;letter-spacing:.14em;white-space:nowrap;
+  padding:8px 14px;border:1px dashed var(--cream);color:var(--cream);border-radius:2px;background:rgba(22,6,39,.6);
+}
+.playc{
+  position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
+  background:rgba(22,6,39,.72);border:1px solid var(--cream);display:grid;place-items:center;transition:background .2s,transform .2s;
+}
+.playc::after{content:"";border-left:14px solid var(--cream);border-block:9px solid transparent;margin-left:4px;transition:border-color .2s}
+.vbtn:not([disabled]):hover .playc{background:var(--cream);transform:scale(1.06)}
+.vbtn:not([disabled]):hover .playc::after{border-left-color:var(--bg)}
+.stage iframe,.stage video.player{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:5;object-fit:contain}
+.vcap{display:flex;flex-direction:column;gap:2px;padding:10px 2px 0;min-height:52px}
+.vt{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vm{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .showcase{grid-template-columns:1fr}
+  .vid.v{grid-row:auto;width:min(66%,270px);margin-inline:auto}
+  .vid.v .stage{flex:none;aspect-ratio:9/16}
+}
+
+/* =========================================================
+   QUEM ESTÁ POR TRÁS DA EDIÇÃO
+   ========================================================= */
+.about-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;align-items:start}
+.about h2{margin:0}
+.about .txt{
+  margin:0;max-width:60ch;font-size:clamp(18px,2.1vw,22px);line-height:1.75;font-weight:500;color:var(--text-light);
+  padding-left:24px;border-left:3px solid var(--purple-accent);
+}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:28px}}
 
 /* =========================================================
    SERVIÇOS
@@ -144,14 +208,11 @@ h2{
 .card-s h3{font-size:34px;line-height:1;margin:0;color:var(--text-light)}
 .card-s p{margin:0;color:var(--muted);font-size:15px}
 .card-s ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.card-s li{
-  font-size:12px;letter-spacing:.06em;text-transform:uppercase;
-  padding:5px 10px;border:1px solid var(--purple-accent);color:var(--cream);border-radius:2px;
-}
+.card-s li{font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--purple-accent);color:var(--cream);border-radius:2px}
 @media(max-width:860px){.grid-3{grid-template-columns:1fr}}
 
 /* =========================================================
-   VITRINE
+   PROJETOS
    ========================================================= */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px}
 .chip{
@@ -168,10 +229,10 @@ h2{
 }
 .proj:hover{transform:translateY(-4px);border-color:var(--purple-accent)}
 .proj.hide{display:none}
-.cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg)}
-.cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.proj:hover .cover img{transform:scale(1.04)}
-.ph{ /* placeholder gerado quando não há imagem */
+.cover-p{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg)}
+.cover-p img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj:hover .cover-p img{transform:scale(1.04)}
+.ph{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-family:var(--display);font-size:96px;color:rgba(249,237,210,.22);
 }
@@ -199,9 +260,7 @@ h2{
 }
 .modal.open{display:flex;animation:fade .2s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.modal-box{
-  width:min(100%,920px);max-height:92vh;overflow:auto;background:var(--bg-2);border:1px solid var(--purple-accent);border-radius:3px;position:relative;
-}
+.modal-box{width:min(100%,920px);max-height:92vh;overflow:auto;background:var(--bg-2);border:1px solid var(--purple-accent);border-radius:3px;position:relative}
 .modal-media{background:#000;aspect-ratio:16/9;position:relative}
 .modal-media img,.modal-media video,.modal-media iframe{width:100%;height:100%;border:0;object-fit:contain}
 .modal-info{padding:26px 28px 32px}
@@ -234,24 +293,32 @@ h2{
 .contact h2{font-size:clamp(64px,13vw,150px);line-height:.88}
 .contact h2 .i{color:var(--cream)}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.mailrow{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:28px;padding:14px 16px 14px 20px;
+  border:1px solid var(--line);border-left:3px solid var(--purple-accent);background:var(--bg-2);border-radius:2px;
+  width:fit-content;max-width:100%;
+}
+.mailrow .addr{font-weight:600;font-size:15px;word-break:break-all;color:var(--text-light)}
+.mailrow .addr:hover{color:var(--cream)}
+.copy{padding:10px 18px;font-size:12px;min-width:112px}
+.copy.copied{background:var(--cream);color:var(--bg);border-color:var(--cream)}
+@media(max-width:640px){.mailrow{width:100%}.copy{width:100%}}
 
 /* =========================================================
    RODAPÉ / BLOCO JURÍDICO
    ========================================================= */
-footer{border-top:1px solid var(--line);padding:48px 0 36px;background:var(--bg-2)}
+footer{border-top:1px solid var(--line);padding:48px 0 32px;background:var(--bg-2)}
 .legal-top{
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;
   padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--line);
 }
 .legal-top .logo{font-size:36px}
-.legal-top span.tags{font-family:var(--sub);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.legal-top .tags,.legal-bottom .tags{font-family:var(--sub);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .legal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.legal-item{
-  border:1px solid var(--line);border-left:3px solid var(--purple-accent);
-  padding:20px 22px;background:rgba(22,6,39,.55);border-radius:2px;
-}
+.legal-item{border:1px solid var(--line);border-left:3px solid var(--purple-accent);padding:20px 22px;background:rgba(22,6,39,.55);border-radius:2px}
 .legal h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);margin:0 0 10px}
 .legal-item p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}
+.legal-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;font-size:13px;color:var(--text-light)}
 @media(max-width:760px){.legal-grid{grid-template-columns:1fr}}
 
 /* toast */
@@ -275,140 +342,150 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:var(--bg-
 
 <body>
 
-<!-- =========================================================
-     NAV
-     ========================================================= -->
+<!-- NAV -->
 <header class="nav">
   <div class="wrap">
     <a href="#topo" class="logo" data-site-name>NiCK</a>
-    <nav aria-label="Principal">
+    <nav aria-label="Menu" data-i18n-aria="aria_nav">
       <ul>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#processo">Processo</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#sobre" data-i18n="nav_about">Sobre</a></li>
+        <li><a href="#servicos" data-i18n="nav_services">Serviços</a></li>
+        <li><a href="#projetos" data-i18n="nav_projects">Projetos</a></li>
+        <li><a href="#processo" data-i18n="nav_process">Como rola</a></li>
+        <li><a href="#contato" data-i18n="nav_contact">Contato</a></li>
       </ul>
     </nav>
+    <!-- Seletor de idioma PT / EN -->
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <i aria-hidden="true">/</i>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
 <main id="topo">
 
 <!-- =========================================================
-     1. HERO
+     HERO: título e botões de um lado, vitrine de vídeos do outro
      ========================================================= -->
 <section class="hero">
-  <div class="wrap">
-    <p class="tag">Creative + Digital — Brasil</p>
-    <h1 aria-label="NiCK">Ni<span class="i">C</span>K</h1>
-    <p class="sub">
-      Edito vídeos, crio <b>thumbnails, logos e banners</b> e cuido de <b>social media e comunidades</b>.
-      Visual direto, ritmo certo, entrega sem enrolação.
-    </p>
-    <div class="cta">
-      <a href="#projetos" class="btn primary">Ver Projetos</a>
-      <a href="#contato" class="btn ghost" data-orcamento>Solicitar Orçamento</a>
+  <div class="wrap hero-grid">
+
+    <div class="hero-copy">
+      <p class="tag" data-i18n="hero_tag">Creative + Digital — Brasil</p>
+      <h1 aria-label="NiCK">Ni<span class="i">C</span>K</h1>
+      <p class="sub" data-i18n-html="hero_sub"></p>
+      <div class="cta">
+        <a href="#projetos" class="btn primary" data-i18n="cta_projects">Ver projetos</a>
+        <a href="#contato" class="btn ghost" id="btn-orcamento" data-i18n="cta_quote">Pedir orçamento</a>
+      </div>
     </div>
+
+    <div class="showcase-wrap">
+      <p class="showcase-label" data-i18n="show_label">Dá o play</p>
+      <div class="showcase" id="showcase"></div>
+    </div>
+
   </div>
-  <div class="meta">Portfólio / <span data-year>2026</span></div>
 </section>
 
 <!-- =========================================================
-     2. SERVIÇOS
+     QUEM ESTÁ POR TRÁS DA EDIÇÃO
+     ========================================================= -->
+<section id="sobre" class="about">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="about_eyebrow">Sobre</p>
+      <h2 data-i18n="about_title">Quem está por trás da edição</h2>
+    </div>
+    <p class="txt rv" data-i18n="about_text">Olá! Sou o NiCK, um cara curioso por entretenimento. Faço edições de vídeo, thumbnails, logos/monogramas, banners e também cuido de social media e gestão de comunidades. Tô aqui para entregar o meu máximo no seu projeto, garantindo que cada segundo tenha propósito.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     SERVIÇOS
      ========================================================= -->
 <section id="servicos" class="services">
   <div class="wrap">
-    <p class="eyebrow rv">Serviços</p>
-    <h2 class="rv">O que eu faço</h2>
-    <p class="lead rv">Três frentes, bem definidas. Foco em fazer bem feito o que realmente importa para o seu conteúdo.</p>
+    <p class="eyebrow rv" data-i18n="svc_eyebrow">Serviços</p>
+    <h2 class="rv" data-i18n="svc_title">O que eu faço</h2>
+    <p class="lead rv" data-i18n="svc_lead"></p>
 
     <div class="grid-3">
       <article class="card-s rv">
         <span class="n">01</span>
-        <h3>Edição de Vídeos e Audiovisual</h3>
-        <p>Edição completa com cortes dinâmicos, ritmo, trilha e finalização. Do bruto ao vídeo pronto para publicar.</p>
-        <ul>
-          <li>Edição de vídeo</li><li>Cortes dinâmicos</li><li>Videomaker</li><li>Ritmo</li><li>Trilha</li><li>Finalização</li>
-        </ul>
+        <h3 data-i18n="svc1_title"></h3>
+        <p data-i18n="svc1_text"></p>
+        <ul data-tags="svc1_tags"></ul>
       </article>
-
       <article class="card-s rv">
         <span class="n">02</span>
-        <h3>Design Gráfico</h3>
-        <p>Peças visuais diretas e com impacto, pensadas para chamar clique e fixar identidade.</p>
-        <ul>
-          <li>Thumbmaker</li><li>Logos e Monogramas</li><li>Banners</li>
-        </ul>
+        <h3 data-i18n="svc2_title"></h3>
+        <p data-i18n="svc2_text"></p>
+        <ul data-tags="svc2_tags"></ul>
       </article>
-
       <article class="card-s rv">
         <span class="n">03</span>
-        <h3>Social Media e Comunidade</h3>
-        <p>Planejamento visual, carrosséis, gestão de perfis e moderação e engajamento de comunidades.</p>
-        <ul>
-          <li>Planejamento visual</li><li>Carrosséis</li><li>Gestão de perfis</li><li>Moderação</li><li>Engajamento</li>
-        </ul>
+        <h3 data-i18n="svc3_title"></h3>
+        <p data-i18n="svc3_text"></p>
+        <ul data-tags="svc3_tags"></ul>
       </article>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     3. VITRINE DE PROJETOS
+     PROJETOS
      ========================================================= -->
 <section id="projetos">
   <div class="wrap">
-    <p class="eyebrow rv">Projetos</p>
-    <h2 class="rv">Trabalhos selecionados</h2>
-    <p class="lead rv">Filtre por categoria e clique em um projeto para ver os detalhes.</p>
+    <p class="eyebrow rv" data-i18n="prj_eyebrow">Projetos</p>
+    <h2 class="rv" data-i18n="prj_title">Trabalhos selecionados</h2>
+    <p class="lead rv" data-i18n="prj_lead"></p>
 
-    <div class="filters rv" id="filters" role="group" aria-label="Filtrar projetos"></div>
+    <div class="filters rv" id="filters" role="group" data-i18n-aria="aria_filters"></div>
     <div class="projects" id="projects"></div>
-    <p class="empty" id="empty">Nenhum projeto nesta categoria ainda.</p>
+    <p class="empty" id="empty" data-i18n="prj_empty"></p>
   </div>
 </section>
 
 <!-- =========================================================
-     4. COMO FUNCIONA
+     COMO FUNCIONA
      ========================================================= -->
 <section id="processo" class="how">
   <div class="wrap">
-    <p class="eyebrow rv">Processo</p>
-    <h2 class="rv">Como funciona</h2>
-    <p class="lead rv">Simples, rápido e sem surpresa no meio do caminho.</p>
+    <p class="eyebrow rv" data-i18n="how_eyebrow">Processo</p>
+    <h2 class="rv" data-i18n="how_title">Como rola</h2>
+    <p class="lead rv" data-i18n="how_lead"></p>
 
     <div class="steps">
-      <div class="step rv">
-        <div class="num">01</div>
-        <h3>Briefing rápido</h3>
-        <p>Você me conta o que precisa, referências, prazo e estilo. Alinhamos o escopo e o valor em uma conversa curta.</p>
-      </div>
-      <div class="step rv">
-        <div class="num">02</div>
-        <h3>Produção e prévia</h3>
-        <p>Mãos à obra. Você recebe uma prévia para ver o rumo antes de fechar os detalhes.</p>
-      </div>
-      <div class="step rv">
-        <div class="num">03</div>
-        <h3>Ajustes e entrega final</h3>
-        <p>Aplico os ajustes combinados e entrego os arquivos finais, prontos para publicar.</p>
-      </div>
+      <div class="step rv"><div class="num">01</div><h3 data-i18n="step1_t"></h3><p data-i18n="step1_p"></p></div>
+      <div class="step rv"><div class="num">02</div><h3 data-i18n="step2_t"></h3><p data-i18n="step2_p"></p></div>
+      <div class="step rv"><div class="num">03</div><h3 data-i18n="step3_t"></h3><p data-i18n="step3_p"></p></div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     CONTATO
+     CONTATO / ORÇAMENTO
      ========================================================= -->
 <section id="contato" class="contact">
   <div class="wrap">
-    <p class="eyebrow rv">Contato</p>
-    <h2 class="rv">Bora fazer<br>algo <span class="i">forte?</span></h2>
-    <p class="lead rv">Chama no Discord ou no Instagram e me conta sua ideia.</p>
+    <p class="eyebrow rv" data-i18n="ct_eyebrow">Contato</p>
+    <h2 class="rv" data-i18n-html="ct_title"></h2>
+    <p class="lead rv" data-i18n="ct_lead"></p>
+
     <div class="links rv">
-      <button type="button" class="btn ghost soon" id="btn-whatsapp">WhatsApp (em breve)</button>
+      <button type="button" class="btn ghost soon" id="btn-whatsapp">WhatsApp</button>
       <a href="#" class="btn primary" data-discord>Discord</a>
       <a href="#" class="btn ghost" data-instagram>Instagram</a>
+      <a href="#" class="btn ghost" data-mail data-i18n="ct_mail">E-mail</a>
+    </div>
+
+    <div class="mailrow rv">
+      <a class="addr" href="#" data-mail data-mail-text>contatonick006@gmail.com</a>
+      <button type="button" class="btn ghost copy" id="btn-copy" data-i18n="copy">Copiar</button>
     </div>
   </div>
 </section>
@@ -422,25 +499,28 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:var(--bg-
   <div class="wrap legal">
     <div class="legal-top">
       <span class="logo" data-site-name>NiCK</span>
-      <span class="tags">Edição · Design · Social</span>
+      <span class="tags" data-i18n="foot_tags">Edição · Design · Social</span>
     </div>
     <div class="legal-grid">
       <div class="legal-item">
-        <h4>Direitos autorais</h4>
-        <p>© 2026 NiCK. Todos os direitos reservados. O código-fonte, layout, elementos visuais e conteúdos originais deste site são protegidos pela Lei de Direitos Autorais (Lei nº 9.610/98), sendo proibida a cópia, reprodução ou distribuição sem autorização prévia.</p>
+        <h4 data-i18n="legal1_h">Direitos autorais</h4>
+        <p data-i18n="legal1_p"></p>
       </div>
       <div class="legal-item">
-        <h4>Portfólio de clientes</h4>
-        <p>Marcas, logos e materiais de terceiros exibidos na vitrine pertencem aos seus respectivos proprietários e são apresentados exclusivamente para fins de demonstração profissional.</p>
+        <h4 data-i18n="legal2_h">Portfólio de clientes</h4>
+        <p data-i18n="legal2_p"></p>
       </div>
+    </div>
+    <div class="legal-bottom">
+      <span data-i18n="copyright">© 2026 NiCK. Todos os direitos reservados.</span>
     </div>
   </div>
 </footer>
 
-<!-- MODAL -->
+<!-- MODAL DE PROJETO -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
   <div class="modal-box">
-    <button class="close" id="m-close" aria-label="Fechar">×</button>
+    <button class="close" id="m-close" data-i18n-aria="aria_close" aria-label="Fechar">×</button>
     <div class="modal-media" id="m-media"></div>
     <div class="modal-info">
       <span class="cat" id="m-cat"></span>
@@ -461,17 +541,20 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:var(--bg-
    ========================================================= */
 
 /* =========================================================
-   ✏️  CONFIGURAÇÃO — EDITE APENAS ESTA PARTE
+   ✏️  1) CONFIGURAÇÃO DE CONTATO — EDITE AQUI
    ========================================================= */
 const CONFIG = {
   nome: "NiCK",
 
   // WhatsApp — por enquanto "em breve".
-  // Quando tiver o número comercial: coloque whatsappAtivo: true e preencha
-  // "whatsapp" só com números, incluindo 55 + DDD (ex.: "5511999999999").
+  // Quando tiver o número comercial: whatsappAtivo: true e preencha "whatsapp"
+  // só com números, incluindo 55 + DDD (ex.: "5511999999999").
   whatsappAtivo: false,
   whatsapp: "",
-  whatsappMensagem: "Olá NiCK! Vi seu portfólio e gostaria de solicitar um orçamento.",
+  whatsappMensagem: {
+    pt: "Olá NiCK! Vi seu portfólio e quero pedir um orçamento.",
+    en: "Hey NiCK! I saw your portfolio and I'd like a quote."
+  },
 
   // Discord: ao clicar, abre o perfil em nova aba e copia o usuário.
   discordUsuario: "nick3057",
@@ -479,101 +562,146 @@ const CONFIG = {
 
   // Instagram
   instagramUsuario: "@b_diaaas",
-  instagram: "https://www.instagram.com/b_diaaas"
+  instagram: "https://www.instagram.com/b_diaaas",
+
+  // E-mail (botão "E-mail" abre o app de e-mail; botão "Copiar" copia o endereço)
+  email: "contatonick006@gmail.com"
 };
 
 /* =========================================================
-   📁  GUIA RÁPIDO — COMO ADICIONAR SEUS PROJETOS
+   🎬  2) VITRINE DE VÍDEOS DO HERO — TROQUE OS LINKS AQUI
    ---------------------------------------------------------
-   Cada projeto é um bloco { ... } na lista PROJETOS abaixo.
-   Copie um bloco, cole no fim da lista e edite.
+   São 3 vídeos, e a posição define o formato:
+     • Item 1 = VERTICAL 9:16  (Reels, Shorts, TikTok)
+     • Item 2 = HORIZONTAL 16:9 (YouTube)
+     • Item 3 = HORIZONTAL 16:9 (conteúdo mais longo)
 
-   categoria:  "video"  → Vídeo & Audiovisual
-               "design" → Thumbnails, Logos & Banners
-               "social" → Social & Comunidade
-
-   capa:   cole aqui o link de uma IMAGEM.
-           • Imagem na pasta do repositório:  "img/meu-projeto.jpg"
-           • Imagem em link direto (https://...)
-           • Google Drive: use o formato de link direto
-             "https://drive.google.com/uc?export=view&id=SEU_ID_DO_ARQUIVO"
-             (o ID é o trecho entre /d/ e /view no link de compartilhamento;
-              o arquivo precisa estar como "Qualquer pessoa com o link").
-           • Deixe "" para usar um placeholder colorido.
-
-   video:  cole aqui o link de um VÍDEO (opcional). Aceita:
+   link:   cole o link do vídeo. Aceita:
            • YouTube:      "https://www.youtube.com/watch?v=XXXXXXXXXXX"
                            "https://youtu.be/XXXXXXXXXXX"
                            "https://www.youtube.com/shorts/XXXXXXXXXXX"
+                           (a capa vem sozinha do YouTube)
            • Google Drive: "https://drive.google.com/file/d/SEU_ID/view"
                            (arquivo com acesso "Qualquer pessoa com o link")
-           • Arquivo .mp4 direto: "videos/meu-video.mp4"
-           Quando houver "video", o modal toca o vídeo. Sem "video", mostra a "capa".
+           • Arquivo direto: "videos/meu-video.mp4"
+                           (a capa é o primeiro quadro do vídeo)
+           Deixe "" e o card mostra "Em breve" em vez do botão de play.
 
-   titulo / descricao / resultado / ferramentas: textos livres.
+   capa:   (opcional) link ou caminho de uma imagem pra usar como capa,
+           ex.: "img/capa-1.jpg". Se vazio, usa a capa automática.
 
-   ⚠️ Só publique trabalhos de clientes com autorização deles.
+   duracao: texto livre que aparece no canto, ex.: "0:30" ou "8:42".
+   titulo / rotulo: aceitam texto simples ou { pt: "...", en: "..." }.
+   ========================================================= */
+const VIDEOS = [
+  {
+    titulo:  { pt: "Corte vertical", en: "Vertical cut" },
+    rotulo:  "Reels · Shorts · TikTok",
+    duracao: "0:30",
+    link:    "",   // ← cole aqui o link do vídeo VERTICAL
+    capa:    ""
+  },
+  {
+    titulo:  { pt: "Vídeo de YouTube", en: "YouTube video" },
+    rotulo:  "YouTube",
+    duracao: "8:42",
+    link:    "",   // ← cole aqui o link do vídeo HORIZONTAL 1
+    capa:    ""
+  },
+  {
+    titulo:  { pt: "Conteúdo longo", en: "Long-form content" },
+    rotulo:  { pt: "Vlog · Documentário · Podcast", en: "Vlog · Documentary · Podcast" },
+    duracao: "12:10",
+    link:    "",   // ← cole aqui o link do vídeo HORIZONTAL 2
+    capa:    ""
+  }
+];
+
+/* =========================================================
+   📁  3) PROJETOS DA SEÇÃO "PROJETOS" — ADICIONE OS SEUS
+   ---------------------------------------------------------
+   Cada projeto é um bloco { ... }. Copie um, cole no fim da lista e edite.
+
+   categoria:  "video"  → Vídeo e Audiovisual
+               "design" → Thumbnails, Logos e Banners
+               "social" → Social e Comunidade
+
+   capa:   link de uma IMAGEM.
+           • Imagem na pasta do repositório:  "img/meu-projeto.jpg"
+           • Link direto (https://...)
+           • Google Drive: "https://drive.google.com/uc?export=view&id=SEU_ID"
+             (o ID fica entre /d/ e /view no link de compartilhamento;
+              o arquivo precisa estar como "Qualquer pessoa com o link").
+           • Deixe "" pra usar o placeholder colorido.
+
+   video:  link de um VÍDEO (opcional): YouTube, Google Drive ou .mp4.
+           Com "video", o modal toca o vídeo. Sem "video", mostra a "capa".
+
+   titulo / descricao / resultado: { pt: "...", en: "..." }
+   ferramentas: lista de nomes (não precisa traduzir).
+
+   ⚠️ Só publique trabalho de cliente com autorização dele.
    ========================================================= */
 const PROJETOS = [
   {
     categoria: "video",
-    titulo: "Vlog Dinâmico — Exemplo",
-    descricao: "Edição com cortes rápidos, sound design e trilha sincronizada com o ritmo da narrativa.",
-    resultado: "↑ Retenção média de 62% no primeiro minuto",
+    titulo:    { pt: "Vlog dinâmico — Exemplo", en: "Dynamic vlog — Example" },
+    descricao: { pt: "Corte rápido, sound design e trilha rodando junto com o ritmo da história.", en: "Fast cuts, sound design and music riding the rhythm of the story." },
+    resultado: { pt: "Ritmo que segura o público até o final.", en: "Rhythm that keeps people watching to the end." },
     ferramentas: ["Premiere Pro", "After Effects"],
     capa:  "",   // ← cole o link da IMAGEM de capa aqui
     video: ""    // ← cole o link do YouTube / Google Drive / .mp4 aqui
   },
   {
     categoria: "video",
-    titulo: "Reels e Shorts — Exemplo",
-    descricao: "Pacote de vídeos verticais curtos, com legendas dinâmicas e transições limpas.",
-    resultado: "↑ +120% de alcance orgânico no mês",
+    titulo:    { pt: "Reels e Shorts — Exemplo", en: "Reels and Shorts — Example" },
+    descricao: { pt: "Pacote de vídeos verticais curtos, com legenda dinâmica e transição limpa.", en: "Pack of short vertical videos with dynamic captions and clean transitions." },
+    resultado: { pt: "Formato pensado pra performar no vertical.", en: "Format built to perform in vertical." },
     ferramentas: ["CapCut", "Premiere Pro"],
     capa:  "",
     video: ""
   },
   {
     categoria: "design",
-    titulo: "Thumbnails de Canal — Exemplo",
-    descricao: "Série de thumbnails com identidade consistente, alto contraste e foco no título.",
-    resultado: "↑ CTR médio subiu de 4% para 9%",
+    titulo:    { pt: "Thumbnails de canal — Exemplo", en: "Channel thumbnails — Example" },
+    descricao: { pt: "Série de thumbs com identidade consistente, contraste alto e foco no título.", en: "A thumbnail series with consistent identity, high contrast and the title front and center." },
+    resultado: { pt: "Mais clique e identidade forte no canal.", en: "More clicks and a strong channel identity." },
     ferramentas: ["Photoshop"],
     capa:  "",
     video: ""
   },
   {
     categoria: "design",
-    titulo: "Logo e Monograma — Exemplo",
-    descricao: "Monograma minimalista com variações para avatar, banner e marca d'água.",
-    resultado: "Entrega com versões clara, escura e monocromática",
+    titulo:    { pt: "Logo e Monograma — Exemplo", en: "Logo and Monogram — Example" },
+    descricao: { pt: "Monograma minimalista com variações pra avatar, banner e marca d'água.", en: "Minimal monogram with variations for avatar, banner and watermark." },
+    resultado: { pt: "Entrega com versão clara, escura e monocromática.", en: "Delivered in light, dark and monochrome versions." },
     ferramentas: ["Illustrator"],
     capa:  "",
     video: ""
   },
   {
     categoria: "design",
-    titulo: "Banners de Canal — Exemplo",
-    descricao: "Banner de YouTube/Discord com área segura para todas as telas e cores da marca.",
-    resultado: "Identidade visual unificada em todas as plataformas",
+    titulo:    { pt: "Banners de canal — Exemplo", en: "Channel banners — Example" },
+    descricao: { pt: "Banner pra YouTube ou Discord com área segura pra todas as telas e as cores da marca.", en: "YouTube or Discord banner with a safe area for every screen and the brand colors." },
+    resultado: { pt: "Identidade alinhada em todas as plataformas.", en: "Identity aligned across every platform." },
     ferramentas: ["Photoshop", "Figma"],
     capa:  "",
     video: ""
   },
   {
     categoria: "social",
-    titulo: "Carrosséis para Instagram — Exemplo",
-    descricao: "Planejamento visual e carrosséis educativos com grid consistente e leitura fluida.",
-    resultado: "↑ +85% em salvamentos e compartilhamentos",
+    titulo:    { pt: "Carrosséis pra Instagram — Exemplo", en: "Instagram carousels — Example" },
+    descricao: { pt: "Planejamento visual e carrossel com grid consistente e leitura fluida.", en: "Visual planning and carousels with a consistent grid and smooth reading." },
+    resultado: { pt: "Feed organizado e fácil de acompanhar.", en: "A feed that's organized and easy to follow." },
     ferramentas: ["Canva", "Photoshop"],
     capa:  "",
     video: ""
   },
   {
     categoria: "social",
-    titulo: "Gestão de Comunidade — Exemplo",
-    descricao: "Moderação, regras, eventos e dinâmicas de engajamento para comunidade no Discord.",
-    resultado: "↑ Comunidade ativa cresceu 3x em 90 dias",
+    titulo:    { pt: "Gestão de comunidade — Exemplo", en: "Community management — Example" },
+    descricao: { pt: "Moderação, regras, eventos e dinâmicas pra manter a comunidade do Discord viva.", en: "Moderation, rules, events and activities to keep a Discord community alive." },
+    resultado: { pt: "Comunidade mais ativa e bem cuidada.", en: "A more active, well-cared-for community." },
     ferramentas: ["Discord", "Bots de moderação"],
     capa:  "",
     video: ""
@@ -581,158 +709,384 @@ const PROJETOS = [
 ];
 
 /* =========================================================
+   🌐  4) TEXTOS DO SITE (PT e EN)
+   Pra mudar um texto, edite aqui. A chave é a mesma nos dois idiomas.
+   ========================================================= */
+const I18N = {
+  pt: {
+    doc_title: "NiCK — Edição de Vídeo, Design Gráfico e Social Media",
+    doc_desc: "Portfólio do NiCK: edição de vídeos e audiovisual, thumbnails, logos, banners e gestão de social media e comunidades.",
+    aria_nav: "Menu", aria_filters: "Filtrar projetos", aria_close: "Fechar",
+
+    nav_about: "Sobre", nav_services: "Serviços", nav_projects: "Projetos", nav_process: "Como rola", nav_contact: "Contato",
+
+    hero_tag: "Creative + Digital — Brasil",
+    hero_sub: "Edito vídeo, faço <b>thumbnail, logo e banner</b> e cuido de <b>rede social e comunidade</b>. Visual direto, ritmo na batida e entrega sem enrolação.",
+    cta_projects: "Ver projetos", cta_quote: "Pedir orçamento",
+    show_label: "Dá o play",
+    vid_play: "Reproduzir", vid_soon: "Em breve",
+
+    about_eyebrow: "Sobre",
+    about_title: "Quem está por trás da edição",
+    about_text: "Olá! Sou o NiCK, um cara curioso por entretenimento. Faço edições de vídeo, thumbnails, logos/monogramas, banners e também cuido de social media e gestão de comunidades. Tô aqui para entregar o meu máximo no seu projeto, garantindo que cada segundo tenha propósito.",
+
+    svc_eyebrow: "Serviços", svc_title: "O que eu faço",
+    svc_lead: "Três frentes bem definidas. Foco em mandar bem no que realmente pesa no teu conteúdo.",
+    svc1_title: "Edição de Vídeos e Audiovisual",
+    svc1_text: "Edição completa: corte dinâmico, ritmo, trilha e finalização. Do bruto até o vídeo pronto pra postar.",
+    svc1_tags: ["Edição de vídeo", "Cortes dinâmicos", "Videomaker", "Ritmo", "Trilha", "Finalização"],
+    svc2_title: "Design Gráfico",
+    svc2_text: "Peça direta e com impacto, feita pra gerar clique e fixar identidade.",
+    svc2_tags: ["Thumbmaker", "Logos e Monogramas", "Banners"],
+    svc3_title: "Social Media e Comunidade",
+    svc3_text: "Planejamento visual, carrossel, gestão de perfil, moderação e engajamento da comunidade.",
+    svc3_tags: ["Planejamento visual", "Carrosséis", "Gestão de perfis", "Moderação", "Engajamento"],
+
+    prj_eyebrow: "Projetos", prj_title: "Trabalhos selecionados",
+    prj_lead: "Filtra por categoria e clica num projeto pra ver mais detalhes.",
+    cat_todos: "Todos", cat_video: "Vídeo e Audiovisual", cat_design: "Thumbnails, Logos e Banners", cat_social: "Social e Comunidade",
+    prj_empty: "Ainda não tem projeto nessa categoria.",
+
+    how_eyebrow: "Processo", how_title: "Como rola",
+    how_lead: "Simples, rápido e sem surpresa no meio do caminho.",
+    step1_t: "Briefing rápido", step1_p: "Você me conta o que precisa, referências, prazo e a vibe. A gente alinha escopo e valor numa conversa curta.",
+    step2_t: "Produção e prévia", step2_p: "Mão na massa. Você recebe uma prévia pra ver se tá no caminho certo antes de fechar os detalhes.",
+    step3_t: "Ajustes e entrega final", step3_p: "Faço os ajustes combinados e mando os arquivos finais, prontos pra postar.",
+
+    ct_eyebrow: "Contato",
+    ct_title: "Bora fazer<br>algo <span class=\"i\">forte?</span>",
+    ct_lead: "Chama no Discord, Instagram ou e-mail e me conta tua ideia.",
+    ct_wa: "WhatsApp", ct_wa_soon: "WhatsApp (em breve)", ct_mail: "E-mail",
+    copy: "Copiar", copied: "Copiado!",
+    toast_discord: "Perfil aberto e {u} copiado!",
+    toast_discord_fb: "Perfil aberto! Meu Discord: {u}",
+    toast_wa: "WhatsApp comercial em breve — chama no Discord, Instagram ou e-mail!",
+    toast_mail: "E-mail copiado!",
+    toast_mail_fail: "Não rolou copiar. O e-mail é: {u}",
+
+    foot_tags: "Edição · Design · Social",
+    legal1_h: "Direitos autorais",
+    legal1_p: "O código-fonte, layout, elementos visuais e conteúdos originais deste site são protegidos pela Lei de Direitos Autorais (Lei nº 9.610/98), sendo proibida a cópia, reprodução ou distribuição sem autorização prévia.",
+    legal2_h: "Portfólio de clientes",
+    legal2_p: "Marcas, logos e materiais de terceiros exibidos na vitrine pertencem aos seus respectivos proprietários e são apresentados exclusivamente para fins de demonstração profissional.",
+    copyright: "© 2026 NiCK. Todos os direitos reservados."
+  },
+
+  en: {
+    doc_title: "NiCK — Video Editing, Graphic Design and Social Media",
+    doc_desc: "NiCK's portfolio: video editing and audiovisual work, thumbnails, logos, banners and social media and community management.",
+    aria_nav: "Menu", aria_filters: "Filter projects", aria_close: "Close",
+
+    nav_about: "About", nav_services: "Services", nav_projects: "Projects", nav_process: "How it works", nav_contact: "Contact",
+
+    hero_tag: "Creative + Digital — Brazil",
+    hero_sub: "I edit videos, make <b>thumbnails, logos and banners</b>, and run <b>social media and communities</b>. Clean visuals, rhythm on beat, zero fluff.",
+    cta_projects: "See projects", cta_quote: "Get a quote",
+    show_label: "Hit play",
+    vid_play: "Play", vid_soon: "Coming soon",
+
+    about_eyebrow: "About",
+    about_title: "Who is behind the edit",
+    about_text: "Hey! I'm NiCK, someone genuinely curious about entertainment. I do video editing, thumbnails, logos/monograms, banners, plus social media and community management. I'm here to give my best on your project and make sure every second has a purpose.",
+
+    svc_eyebrow: "Services", svc_title: "What I do",
+    svc_lead: "Three clear fronts. Focused on nailing what actually matters for your content.",
+    svc1_title: "Video Editing and Audiovisual",
+    svc1_text: "Full editing: dynamic cuts, rhythm, music and finishing. From raw footage to a video ready to post.",
+    svc1_tags: ["Video editing", "Dynamic cuts", "Videomaker", "Rhythm", "Music", "Finishing"],
+    svc2_title: "Graphic Design",
+    svc2_text: "Direct, high-impact pieces built to earn clicks and lock in your identity.",
+    svc2_tags: ["Thumbmaker", "Logos and Monograms", "Banners"],
+    svc3_title: "Social Media and Community",
+    svc3_text: "Visual planning, carousels, profile management, moderation and community engagement.",
+    svc3_tags: ["Visual planning", "Carousels", "Profile management", "Moderation", "Engagement"],
+
+    prj_eyebrow: "Projects", prj_title: "Selected work",
+    prj_lead: "Filter by category and click a project to see more details.",
+    cat_todos: "All", cat_video: "Video and Audiovisual", cat_design: "Thumbnails, Logos and Banners", cat_social: "Social and Community",
+    prj_empty: "No projects in this category yet.",
+
+    how_eyebrow: "Process", how_title: "How it works",
+    how_lead: "Simple, fast, and no surprises along the way.",
+    step1_t: "Quick briefing", step1_p: "You tell me what you need, references, deadline and the vibe. We align scope and price in a short chat.",
+    step2_t: "Production and preview", step2_p: "Hands on. You get a preview to check we're on the right track before locking the details.",
+    step3_t: "Tweaks and final delivery", step3_p: "I apply the agreed tweaks and send the final files, ready to post.",
+
+    ct_eyebrow: "Contact",
+    ct_title: "Let's build<br>something <span class=\"i\">bold?</span>",
+    ct_lead: "Hit me up on Discord, Instagram or email and tell me your idea.",
+    ct_wa: "WhatsApp", ct_wa_soon: "WhatsApp (soon)", ct_mail: "Email",
+    copy: "Copy", copied: "Copied!",
+    toast_discord: "Profile opened and {u} copied!",
+    toast_discord_fb: "Profile opened! My Discord: {u}",
+    toast_wa: "Business WhatsApp coming soon — reach me on Discord, Instagram or email!",
+    toast_mail: "Email copied!",
+    toast_mail_fail: "Couldn't copy it. The email is: {u}",
+
+    foot_tags: "Editing · Design · Social",
+    legal1_h: "Copyright",
+    legal1_p: "The source code, layout, visual elements and original content of this site are protected by the Brazilian Copyright Law (Law No. 9,610/98). Copying, reproducing or distributing them without prior authorization is prohibited.",
+    legal2_h: "Client portfolio",
+    legal2_p: "Third-party brands, logos and materials shown in the showcase belong to their respective owners and are presented solely for professional demonstration purposes.",
+    copyright: "© 2026 NiCK. All rights reserved."
+  }
+};
+
+/* =========================================================
    ⚙️  A PARTIR DAQUI NÃO PRECISA MEXER
    ========================================================= */
-const CATEGORIAS = {
-  todos:  "Todos",
-  video:  "Vídeo e Audiovisual",
-  design: "Thumbnails, Logos e Banners",
-  social: "Social e Comunidade"
-};
+const CAT_KEYS = ["todos", "video", "design", "social"];
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (t = "") => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+/* ---------- Idioma ---------- */
+let lang = "pt";
+try { const s = localStorage.getItem("nick-lang"); if (s === "pt" || s === "en") lang = s; } catch {}
+const t = k => (I18N[lang][k] ?? I18N.pt[k] ?? k);
+const L = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ?? v.pt ?? "") : (v ?? "");
+
 /* ---------- Toast ---------- */
 function toast(msg){
-  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 3200);
+  const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-/* ---------- Links de contato ---------- */
+/* ---------- Copiar (com fallback) ---------- */
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch { return false; }
+}
+
+/* ---------- Contatos ---------- */
 /* Todo link externo abre em nova aba com rel="noopener noreferrer" */
-function externo(a, url){
-  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
-}
+function externo(a, url){ a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
 
-/* Discord: abre o perfil (comportamento nativo do link) E copia o usuário */
+/* Discord: abre o perfil (link nativo) E copia o usuário */
 function ligarDiscord(a){
   externo(a, CONFIG.discordLink);
   a.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(CONFIG.discordUsuario);
-      toast(`Perfil aberto e ${CONFIG.discordUsuario} copiado!`);
-    } catch {
-      toast(`Perfil aberto! Meu Discord: ${CONFIG.discordUsuario}`);
-    }
+    const ok = await copyText(CONFIG.discordUsuario);
+    toast(t(ok ? "toast_discord" : "toast_discord_fb").replace("{u}", CONFIG.discordUsuario));
   });
 }
 $$("[data-discord]").forEach(ligarDiscord);
 
-/* Instagram */
 $$("[data-instagram]").forEach(a => {
   externo(a, CONFIG.instagram);
   a.textContent = `Instagram ${CONFIG.instagramUsuario}`;
 });
 
+$$("[data-mail]").forEach(a => {
+  a.href = `mailto:${CONFIG.email}`;
+  if (a.hasAttribute("data-mail-text")) a.textContent = CONFIG.email;
+});
+
+/* Botão Copiar e-mail */
+const copyBtn = $("#btn-copy");
+copyBtn.addEventListener("click", async () => {
+  const ok = await copyText(CONFIG.email);
+  if (!ok){ toast(t("toast_mail_fail").replace("{u}", CONFIG.email)); return; }
+  copyBtn.classList.add("copied"); copyBtn.textContent = t("copied");
+  toast(t("toast_mail"));
+  clearTimeout(copyBtn._t);
+  copyBtn._t = setTimeout(() => { copyBtn.classList.remove("copied"); copyBtn.textContent = t("copy"); }, 2000);
+});
+
 /* WhatsApp: "em breve" até whatsappAtivo = true */
 const waBtn = $("#btn-whatsapp");
-const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMensagem)}`;
-const waOk  = CONFIG.whatsappAtivo && CONFIG.whatsapp;
-if (waOk){ waBtn.textContent = "WhatsApp"; waBtn.classList.remove("soon"); }
+const waOk  = !!(CONFIG.whatsappAtivo && CONFIG.whatsapp);
+const waUrl = () => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(L(CONFIG.whatsappMensagem))}`;
+if (waOk) waBtn.classList.remove("soon");
 waBtn.addEventListener("click", () => {
-  if (waOk) window.open(waUrl, "_blank", "noopener,noreferrer");
-  else toast("WhatsApp comercial em breve — chame pelo Discord ou Instagram!");
+  if (waOk) window.open(waUrl(), "_blank", "noopener,noreferrer");
+  else toast(t("toast_wa"));
 });
 
-/* Solicitar Orçamento: WhatsApp quando ativo; senão, Discord */
-$$("[data-orcamento]").forEach(a => {
-  if (waOk) externo(a, waUrl);
-  else ligarDiscord(a);
+/* Pedir orçamento: WhatsApp quando ativo; senão, rola até o contato */
+const orcBtn = $("#btn-orcamento");
+orcBtn.addEventListener("click", e => {
+  if (waOk){ e.preventDefault(); window.open(waUrl(), "_blank", "noopener,noreferrer"); }
 });
 
-/* Nome e ano */
 $$("[data-site-name]").forEach(el => { el.innerHTML = esc(CONFIG.nome).replace(/C/, "<span>C</span>"); });
-$$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
-/* ---------- Mídia: converte links em embed ---------- */
-function parseMedia(p){
-  const v = (p.video || "").trim();
-  if (v){
-    let m = v.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
-    if (m) return { type: "iframe", src: `https://www.youtube.com/embed/${m[1]}?rel=0` };
-    m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
-    if (m) return { type: "iframe", src: `https://drive.google.com/file/d/${m[1]}/preview` };
-    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(v)) return { type: "video", src: v };
-    return { type: "iframe", src: v };
+/* ---------- Mídia: converte link em player/embed ---------- */
+const RE_YT    = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/;
+const RE_DRIVE = /drive\.google\.com\/file\/d\/([\w-]+)/;
+function mediaInfo(link){
+  const v = (link || "").trim();
+  if (!v || /^\s*javascript:/i.test(v)) return null;
+  let m = v.match(RE_YT);
+  if (m){
+    const base = `https://www.youtube.com/embed/${m[1]}?rel=0&playsinline=1`;
+    return { type: "iframe", src: base, play: base + "&autoplay=1", thumb: `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` };
   }
-  if (p.capa) return { type: "img", src: p.capa };
-  return { type: "ph" };
+  m = v.match(RE_DRIVE);
+  if (m){
+    const u = `https://drive.google.com/file/d/${m[1]}/preview`;
+    return { type: "iframe", src: u, play: u, thumb: `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800` };
+  }
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(v)) return { type: "video", src: v, play: v };
+  return { type: "iframe", src: v, play: v };
 }
-const initials = t => (t || "?").trim().charAt(0).toUpperCase();
+const initials = s => (s || "?").trim().charAt(0).toUpperCase();
 
-/* ---------- Filtros + cards ---------- */
+/* =========================================================
+   VITRINE DO HERO
+   ========================================================= */
+const showcase = $("#showcase");
+const playing = [];
+const SLOTS = VIDEOS.slice(0, 3);
+
+function fillStage(i, isPlaying){
+  const v = SLOTS[i], slot = i === 0 ? "v" : "h";
+  const stage = $(`.vid[data-i="${i}"] .stage`);
+  const info = mediaInfo(v.link);
+  const title = L(v.titulo);
+  stage.className = `stage ph-${slot}` + (isPlaying ? " playing" : "");
+
+  if (isPlaying && info){
+    stage.innerHTML = info.type === "video"
+      ? `<video class="player" src="${esc(info.play)}" controls autoplay playsinline></video>`
+      : `<iframe src="${esc(info.play)}" title="${esc(title)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    return;
+  }
+
+  const coverUrl = v.capa || (info && info.thumb) || "";
+  let cover = "";
+  if (coverUrl) cover = `<img class="cover" src="${esc(coverUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+  else if (info && info.type === "video") cover = `<video class="cover" src="${esc(info.src)}#t=0.5" muted preload="metadata" playsinline></video>`;
+
+  const fmt = slot === "v" ? "9:16" : "16:9";
+  stage.innerHTML = `
+    <span class="ghost" aria-hidden="true">${fmt}</span>
+    ${cover}
+    <button type="button" class="vbtn" ${info ? "" : "disabled"}
+      aria-label="${esc(info ? `${t("vid_play")}: ${title}` : `${title} — ${t("vid_soon")}`)}">
+      <span class="fmt">${fmt}</span>
+      ${info ? `<span class="playc" aria-hidden="true"></span>${v.duracao ? `<span class="dur">${esc(v.duracao)}</span>` : ""}`
+             : `<span class="vsoon">${esc(t("vid_soon"))}</span>`}
+    </button>`;
+}
+
+function fillCaption(i){
+  const v = SLOTS[i], art = $(`.vid[data-i="${i}"]`);
+  $(".vt", art).textContent = L(v.titulo);
+  $(".vm", art).textContent = L(v.rotulo);
+}
+
+function buildShowcase(){
+  showcase.innerHTML = "";
+  SLOTS.forEach((v, i) => {
+    const art = document.createElement("article");
+    art.className = "vid " + (i === 0 ? "v" : "h"); art.dataset.i = i;
+    art.innerHTML = `<div class="stage"></div><div class="vcap"><span class="vt"></span><span class="vm"></span></div>`;
+    showcase.appendChild(art);
+    playing[i] = false; fillStage(i, false); fillCaption(i);
+  });
+}
+function refreshShowcase(){
+  SLOTS.forEach((v, i) => { fillCaption(i); if (!playing[i]) fillStage(i, false); });
+}
+showcase.addEventListener("click", e => {
+  const btn = e.target.closest(".vbtn"); if (!btn || btn.disabled) return;
+  const i = +btn.closest(".vid").dataset.i;
+  SLOTS.forEach((_, j) => { if (j !== i && playing[j]){ playing[j] = false; fillStage(j, false); } });
+  playing[i] = true; fillStage(i, true);
+});
+
+/* =========================================================
+   PROJETOS: filtros, cards e modal
+   ========================================================= */
 const filtersEl = $("#filters"), listEl = $("#projects"), emptyEl = $("#empty");
+let currentFilter = "todos";
 
-Object.entries(CATEGORIAS).forEach(([key, label], i) => {
-  const b = document.createElement("button");
-  b.className = "chip"; b.type = "button"; b.dataset.filter = key; b.textContent = label;
-  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-  filtersEl.appendChild(b);
-});
-
-PROJETOS.forEach((p, idx) => {
-  const hasVideo = !!(p.video && p.video.trim());
-  const card = document.createElement("button");
-  card.type = "button"; card.className = "proj rv"; card.dataset.cat = p.categoria; card.dataset.idx = idx;
-  card.setAttribute("aria-label", "Abrir projeto: " + p.titulo);
-  card.innerHTML = `
-    <div class="cover">
-      ${p.capa ? `<img src="${esc(p.capa)}" alt="Capa: ${esc(p.titulo)}" loading="lazy" referrerpolicy="no-referrer">`
-               : `<div class="ph ${esc(p.categoria)}">${esc(initials(p.titulo))}</div>`}
-      ${hasVideo ? '<span class="play" aria-hidden="true"></span>' : ""}
-    </div>
-    <div class="body">
-      <span class="cat">${esc(CATEGORIAS[p.categoria] || p.categoria)}</span>
-      <h3>${esc(p.titulo)}</h3>
-      <p>${esc(p.descricao)}</p>
-      <span class="res">${esc(p.resultado)}</span>
-    </div>`;
-  listEl.appendChild(card);
-});
-
-filtersEl.addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  $$(".chip", filtersEl).forEach(c => c.setAttribute("aria-pressed", String(c === b)));
-  const f = b.dataset.filter; let shown = 0;
+function renderFilters(){
+  filtersEl.innerHTML = "";
+  CAT_KEYS.forEach(key => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.dataset.filter = key; b.textContent = t("cat_" + key);
+    b.setAttribute("aria-pressed", String(key === currentFilter));
+    filtersEl.appendChild(b);
+  });
+}
+function renderProjects(){
+  listEl.innerHTML = "";
+  PROJETOS.forEach((p, idx) => {
+    const hasVideo = !!(p.video && p.video.trim());
+    const title = L(p.titulo);
+    const card = document.createElement("button");
+    card.type = "button"; card.className = "proj"; card.dataset.cat = p.categoria; card.dataset.idx = idx;
+    card.setAttribute("aria-label", title);
+    card.innerHTML = `
+      <div class="cover-p">
+        ${p.capa ? `<img src="${esc(p.capa)}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer">`
+                 : `<div class="ph ${esc(p.categoria)}">${esc(initials(title))}</div>`}
+        ${hasVideo ? '<span class="play" aria-hidden="true"></span>' : ""}
+      </div>
+      <div class="body">
+        <span class="cat">${esc(t("cat_" + p.categoria))}</span>
+        <h3>${esc(title)}</h3>
+        <p>${esc(L(p.descricao))}</p>
+        <span class="res">→ ${esc(L(p.resultado))}</span>
+      </div>`;
+    listEl.appendChild(card);
+  });
+  applyFilter();
+}
+function applyFilter(){
+  let shown = 0;
   $$(".proj", listEl).forEach(c => {
-    const ok = f === "todos" || c.dataset.cat === f;
+    const ok = currentFilter === "todos" || c.dataset.cat === currentFilter;
     c.classList.toggle("hide", !ok); if (ok) shown++;
   });
   emptyEl.style.display = shown ? "none" : "block";
+}
+filtersEl.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  currentFilter = b.dataset.filter;
+  $$(".chip", filtersEl).forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+  applyFilter();
 });
 
-/* ---------- Modal ---------- */
 const modal = $("#modal"), mMedia = $("#m-media");
-let lastFocus = null;
+let lastFocus = null, openIdx = -1;
 
+function fillModalText(p){
+  $("#m-cat").textContent = t("cat_" + p.categoria);
+  $("#m-title").textContent = L(p.titulo);
+  $("#m-desc").textContent = L(p.descricao);
+  $("#m-res").textContent = "→ " + L(p.resultado);
+  $("#m-tools").innerHTML = (p.ferramentas || []).map(x => `<span>${esc(x)}</span>`).join("");
+}
 function openModal(idx){
   const p = PROJETOS[idx]; if (!p) return;
-  const media = parseMedia(p);
-  if (media.type === "iframe")
-    mMedia.innerHTML = `<iframe src="${esc(media.src)}" title="${esc(p.titulo)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  else if (media.type === "video")
-    mMedia.innerHTML = `<video src="${esc(media.src)}" controls playsinline></video>`;
-  else if (media.type === "img")
-    mMedia.innerHTML = `<img src="${esc(media.src)}" alt="${esc(p.titulo)}" referrerpolicy="no-referrer">`;
+  const info = mediaInfo(p.video), title = L(p.titulo);
+  if (info && info.type === "iframe")
+    mMedia.innerHTML = `<iframe src="${esc(info.src)}" title="${esc(title)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  else if (info && info.type === "video")
+    mMedia.innerHTML = `<video src="${esc(info.src)}" controls playsinline></video>`;
+  else if (p.capa)
+    mMedia.innerHTML = `<img src="${esc(p.capa)}" alt="${esc(title)}" referrerpolicy="no-referrer">`;
   else
-    mMedia.innerHTML = `<div class="ph ${esc(p.categoria)}" style="font-size:160px">${esc(initials(p.titulo))}</div>`;
-
-  $("#m-cat").textContent = CATEGORIAS[p.categoria] || p.categoria;
-  $("#m-title").textContent = p.titulo;
-  $("#m-desc").textContent = p.descricao;
-  $("#m-res").textContent = p.resultado;
-  $("#m-tools").innerHTML = (p.ferramentas || []).map(t => `<span>${esc(t)}</span>`).join("");
-
-  lastFocus = document.activeElement;
+    mMedia.innerHTML = `<div class="ph ${esc(p.categoria)}" style="font-size:160px">${esc(initials(title))}</div>`;
+  fillModalText(p);
+  openIdx = idx; lastFocus = document.activeElement;
   modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   $("#m-close").focus();
 }
 function closeModal(){
   modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
-  mMedia.innerHTML = ""; /* para o vídeo ao fechar */
+  mMedia.innerHTML = ""; openIdx = -1;   /* para o vídeo ao fechar */
   document.body.style.overflow = "";
   if (lastFocus) lastFocus.focus();
 }
@@ -740,6 +1094,33 @@ listEl.addEventListener("click", e => { const c = e.target.closest(".proj"); if 
 $("#m-close").addEventListener("click", closeModal);
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+/* =========================================================
+   APLICAR IDIOMA
+   ========================================================= */
+function applyLang(l, save){
+  lang = l;
+  if (save){ try { localStorage.setItem("nick-lang", l); } catch {} }
+  document.documentElement.lang = l === "en" ? "en" : "pt-BR";
+  document.title = t("doc_title");
+  const md = $('meta[name="description"]'); if (md) md.setAttribute("content", t("doc_desc"));
+
+  $$("[data-i18n]").forEach(el => { if (el !== copyBtn) el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $$("[data-tags]").forEach(ul => { ul.innerHTML = t(ul.dataset.tags).map(x => `<li>${esc(x)}</li>`).join(""); });
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+
+  waBtn.textContent = waOk ? t("ct_wa") : t("ct_wa_soon");
+  copyBtn.textContent = copyBtn.classList.contains("copied") ? t("copied") : t("copy");
+
+  renderFilters(); renderProjects(); refreshShowcase();
+  if (openIdx >= 0) fillModalText(PROJETOS[openIdx]);
+}
+$$(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang, true)));
+
+buildShowcase();
+applyLang(lang, false);
 
 /* ---------- Animação de entrada ---------- */
 if ("IntersectionObserver" in window){
